@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import NetworkCanvas from './NetworkCanvas'
 import { ArrowIcon, DownloadIcon, GitHubIcon, LinkedInIcon, MailIcon, PinIcon, XIcon } from './icons'
 import {
@@ -40,7 +40,7 @@ function useReveal() {
           io.unobserve(el)
         }
       },
-      { threshold: 0.1, rootMargin: '0px 0px -8% 0px' },
+      { threshold: 0, rootMargin: '0px 0px -12% 0px' },
     )
     const observeAll = () => document.querySelectorAll('.reveal:not(.in)').forEach((el) => io.observe(el))
     observeAll()
@@ -122,7 +122,7 @@ function Section({ id, eyebrow, title, children }: { id: string; eyebrow: string
   return (
     <section id={id} className="section">
       <div className="container">
-        <header className="section-head reveal">
+        <header className="section-head reveal from-left">
           <span className="eyebrow">
             <b>{String(index).padStart(2, '0')}</b> {eyebrow}
           </span>
@@ -200,6 +200,13 @@ function Hero() {
             <span className="role-at">at</span>
             <span className="role-company">{profile.company}</span>
           </div>
+          <ol className="flow reveal from-left" aria-label="How I approach problems">
+            {profile.flow.map((s, i) => (
+              <li key={s.label} title={s.hint} style={{ '--i': i } as CSSProperties}>
+                {s.label}
+              </li>
+            ))}
+          </ol>
           <p className="tagline gradient-text reveal">{profile.headline}</p>
           <p className="lead reveal">{profile.intro}</p>
           <ul className="focus reveal" aria-label="Focus areas">
@@ -247,7 +254,7 @@ function Hero() {
       </div>
 
       <div className="container">
-        <dl className="stats reveal">
+        <dl className="stats reveal from-left">
           {stats.map((s) => (
             <div key={s.label} className="stat">
               <dt>{s.value}</dt>
@@ -291,11 +298,11 @@ function Work() {
   return (
     <Section id="work" eyebrow="Experience" title="Product areas I found, designed and shipped">
       <div className="timeline">
-        <article className="job">
+        <article className="job reveal from-left">
           <JobHead {...amd} />
           <p className="job-summary">{amd.summary}</p>
 
-          <div className="contribution reveal">
+          <div className="contribution reveal zoom">
             <div className="contribution-metrics">
               {amd.contribution.metrics.map((m) => (
                 <div key={m.label}>
@@ -353,7 +360,7 @@ function Work() {
         </article>
 
         {earlier.map((job) => (
-          <article key={job.company} className="job reveal zoom">
+          <article key={job.company} className="job reveal from-right">
             <JobHead {...job} />
             <p className="job-summary">{job.summary}</p>
             <Chips items={job.stack} />
@@ -376,7 +383,7 @@ function Approach() {
           </li>
         ))}
       </ol>
-      <div className="principles-block reveal">
+      <div className="principles-block reveal from-left">
         <h3>Design principles I hold to</h3>
         <div className="principles">
           {principles.map((p) => (
@@ -387,17 +394,15 @@ function Approach() {
           ))}
         </div>
       </div>
-      <div className="mentoring">
-        <div className="mentoring-intro reveal from-left">
+      <div className="mentoring reveal from-right">
+        <div className="mentoring-intro">
           <span className="mentoring-label">Mentoring</span>
           <h3>{mentoring.title}</h3>
           <p>{mentoring.body}</p>
         </div>
         <ol className="mentoring-points">
           {mentoring.points.map((pt) => (
-            <li key={pt} className="reveal from-right">
-              {pt}
-            </li>
+            <li key={pt}>{pt}</li>
           ))}
         </ol>
       </div>
@@ -444,7 +449,7 @@ function Projects() {
         ))}
       </div>
 
-      <div className="more reveal">
+      <div className="more reveal from-right">
         <h3>More on GitHub</h3>
         <ul className="more-list">
           {moreProjects.map((p) => (
@@ -473,8 +478,8 @@ function Skills() {
   return (
     <Section id="skills" eyebrow="Toolbox" title="What I work with">
       <div className="skills">
-        {skills.map((g) => (
-          <div key={g.group} className="skill-group reveal zoom">
+        {skills.map((g, i) => (
+          <div key={g.group} className={`skill-group reveal ${i % 2 ? 'from-right' : 'from-left'}`}>
             <h3>{g.group}</h3>
             <div className="chips">
               {g.items.map((s) => (
@@ -530,7 +535,7 @@ function Contact() {
   return (
     <section id="contact" className="section contact">
       <div className="container">
-        <div className="contact-card section-head reveal zoom">
+        <div className="contact-card section-head reveal from-right">
           <span className="eyebrow">
             <b>{String(SECTIONS.length).padStart(2, '0')}</b> Contact
           </span>

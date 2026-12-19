@@ -108,14 +108,19 @@ p {
   }
 }
 .reveal.from-left {
-  --rx: -72px;
+  --rx: -140px;
   --ry: 0;
   --rs: 1;
 }
 .reveal.from-right {
-  --rx: 72px;
+  --rx: 140px;
   --ry: 0;
   --rs: 1;
+}
+.reveal.from-left.in,
+.reveal.from-right.in {
+  animation-duration: 1.05s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
 .reveal.from-top {
   --ry: -40px;
@@ -574,6 +579,59 @@ p {
 }
 @media (prefers-reduced-motion: reduce) {
   .role::before {
+    animation: none;
+  }
+}
+
+.flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 0;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--mono);
+  font-size: 13px;
+}
+.flow li {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 7px;
+  color: var(--muted);
+  cursor: default;
+  animation: flow-step 4.8s ease-in-out calc(var(--i) * 1.2s) infinite;
+}
+.flow li:not(:last-child)::after {
+  content: '→';
+  position: absolute;
+  right: -9px;
+  color: var(--faint);
+}
+.flow li:not(:last-child) {
+  margin-right: 14px;
+}
+.flow li:last-child {
+  color: var(--mint);
+}
+@keyframes flow-step {
+  0%,
+  30%,
+  100% {
+    background: transparent;
+    box-shadow: none;
+  }
+  8%,
+  22% {
+    color: var(--text);
+    background: rgba(124, 245, 196, 0.1);
+    box-shadow: inset 0 0 0 1px rgba(124, 245, 196, 0.35), 0 0 18px -6px rgba(124, 245, 196, 0.7);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow li {
     animation: none;
   }
 }

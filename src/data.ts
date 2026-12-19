@@ -12,6 +12,12 @@ export const profile = {
   headline: 'I work alongside enterprise teams, understand what slows them down, and build software that gives them their time back.',
   intro:
     "I'm an AI/ML Engineer at AMD. I collaborate with enterprise network, security and operations teams, observe the challenges each domain faces day to day, and focus on one problem at a time where software can make the biggest difference to their day. Then I address it through software engineering: structured data, reliable services and jobs, ML models and AI agents that remove the manual work instead of just reporting on it.",
+  flow: [
+    { label: 'Observe', hint: 'Collect telemetry, logs and the toil teams live with' },
+    { label: 'Analyse', hint: 'Anomaly detection, forecasting and health scoring' },
+    { label: 'Act', hint: 'Evidence-backed fixes with a human in the loop' },
+    { label: 'Automate with agents', hint: 'AI agents that keep it fixed, safely' },
+  ],
   focus: ['Agentic AI', 'LLMs & tool calling', 'Anomaly detection', 'Time-series forecasting', 'Predictive analytics', 'Human-in-the-loop AI'],
 }
 
