@@ -9,9 +9,9 @@ export const profile = {
   x: 'https://x.com/ranjanxsumit',
   photo: 'sumit.jpg',
   resume: 'Sumit_Ranjan_Resume.pdf',
-  headline: 'I work alongside enterprise teams, pick the one problem worth solving, and engineer the toil away.',
+  headline: 'I work alongside enterprise teams, understand what slows them down, and build software that gives them their time back.',
   intro:
-    "I'm an AI/ML Engineer at AMD. I collaborate with enterprise network, security and operations teams, observe the challenges each domain faces day to day, and take on one problem at a time that is worth solving. Then I solve it with software engineering: structured data, reliable services and jobs, ML models and AI agents that remove the manual work instead of just reporting on it.",
+    "I'm an AI/ML Engineer at AMD. I collaborate with enterprise network, security and operations teams, observe the challenges each domain faces day to day, and focus on one problem at a time where software can make the biggest difference to their day. Then I address it through software engineering: structured data, reliable services and jobs, ML models and AI agents that remove the manual work instead of just reporting on it.",
   focus: ['Agentic AI', 'LLMs & tool calling', 'Anomaly detection', 'Time-series forecasting', 'Predictive analytics', 'Human-in-the-loop AI'],
 }
 
@@ -28,8 +28,8 @@ export const workProcess = [
     body: 'I work alongside the teams doing the job, from network and security to operations, and study their incidents, tickets, morning checklists and side spreadsheets. Wherever someone compensates by hand for missing software, there is a problem to engineer away.',
   },
   {
-    step: 'Pick one problem worth solving',
-    body: 'I weigh each problem by the hours it costs, the operational risk and whether trustworthy data exists to solve it, then commit to one at a time. I define what \u201csolved\u201d means before writing any code.',
+    step: 'Focus on one problem at a time',
+    body: 'Together with the team, I weigh each problem by the hours it costs, the operational risk and whether trustworthy data exists, then focus on the one where software can help most. We agree what \u201csolved\u201d means before any code is written.',
   },
   {
     step: 'Architect the solution',

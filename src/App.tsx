@@ -525,11 +525,11 @@ function Contact() {
             <b>{String(SECTIONS.length).padStart(2, '0')}</b> Contact
           </span>
           <h2>
-            <span className="h2-inner">Have a problem worth solving?</span>
+            <span className="h2-inner">Let's solve something meaningful together.</span>
           </h2>
           <p className="lead">
-            I enjoy the messy start of a problem: working out what is really broken, where AI and ML genuinely help, and
-            what the system should look like. If that sounds like your team, let's talk.
+            I enjoy sitting with a team, understanding what really gets in their way, and working out together where AI
+            and software can help. If that sounds like your team, I'd love to talk.
           </p>
           <a href={`mailto:${profile.email}`} className="contact-email">
             {profile.email} <ArrowIcon size={22} />
