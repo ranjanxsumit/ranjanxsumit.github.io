@@ -8,9 +8,10 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/ranjanxsumit/',
   photo: 'sumit.jpg',
   resume: 'Sumit_Ranjan_Resume.pdf',
-  headline: 'I find the gaps in how teams run their networks, and design the systems that close them.',
+  headline: 'I find the gaps in how teams run their networks, and design the AI systems that close them.',
   intro:
-    "I'm a product-minded engineer at AMD. I spot where network and security teams lose time or visibility, choose the use cases worth solving, then architect and ship the whole system: data model, services, jobs, UI and AI agents.",
+    "I'm an AI/ML Engineer at AMD. I find where network and security teams lose time or visibility, pick the use cases where AI and machine learning actually help, then architect and ship the whole system: LLM agents, anomaly detection and forecasting models, data pipelines, services and UI.",
+  focus: ['Agentic AI', 'LLMs & tool calling', 'Anomaly detection', 'Time-series forecasting', 'Predictive analytics', 'Human-in-the-loop AI'],
 }
 
 export const stats = [
@@ -31,7 +32,7 @@ export const workProcess = [
   },
   {
     step: 'Architect the solution',
-    body: 'I write the design doc first: data model, job topology, failure modes, safety model and how AI fits in, with vendor-neutral seams so one design covers the whole fleet.',
+    body: 'I write the design doc first: data model, job topology, failure modes, the safety model, and where ML models or LLM agents add value versus deterministic rules, with vendor-neutral seams so one design covers the whole fleet.',
   },
   {
     step: 'Ship it and own it',
@@ -95,7 +96,7 @@ export const amd = {
         },
         {
           title: 'Anomaly detection and forecasting',
-          body: 'Hourly throughput-spike detection for firewalls with thresholds operators tune at runtime, plus forecasting and live intraday health scores for circuits and interfaces built on p95 utilisation and outage penalties across 1-, 7- and 30-day windows.',
+          body: 'Hourly anomaly detection on firewall throughput against statistical baselines, with thresholds operators tune at runtime, plus time-series forecasting and live intraday health scores for circuits and interfaces built on p95 utilisation and outage penalties across 1-, 7- and 30-day windows.',
           tags: ['Anomaly detection', 'Forecasting', 'Python'],
         },
         {

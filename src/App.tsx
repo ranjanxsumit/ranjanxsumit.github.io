@@ -132,6 +132,11 @@ function Hero() {
             <span className="gradient-text">{profile.headline}</span>
           </h1>
           <p className="lead reveal">{profile.intro}</p>
+          <ul className="focus reveal" aria-label="Focus areas">
+            {profile.focus.map((f) => (
+              <li key={f}>{f}</li>
+            ))}
+          </ul>
           <div className="cta reveal">
             <a href="#approach" className="btn primary">
               How I work
@@ -158,10 +163,10 @@ function Hero() {
             </div>
             <pre>
               <code>
-                <span className="t-prompt">$</span> cat approach.txt{'\n'}
-                <span className="t-out">find the gap → pick the use case</span>
+                <span className="t-prompt">$</span> cat focus.txt{'\n'}
+                <span className="t-out">agentic AI · LLM tool calling</span>
                 {'\n'}
-                <span className="t-out">→ architect → ship → own it</span>
+                <span className="t-out">anomaly detection · forecasting</span>
                 {'\n'}
                 <span className="t-prompt">$</span> git log --author=sumit | wc -l{'\n'}
                 <span className="t-accent">1,100+ commits · 350K+ lines</span> <span className="cursor" />
@@ -445,8 +450,8 @@ function Contact() {
           <span className="eyebrow">Contact</span>
           <h2>Have a problem worth solving?</h2>
           <p className="lead">
-            I enjoy the messy start of a product: working out what is really broken, which use case matters, and what the
-            system should look like. If that sounds like your team, let's talk.
+            I enjoy the messy start of a problem: working out what is really broken, where AI and ML genuinely help, and
+            what the system should look like. If that sounds like your team, let's talk.
           </p>
           <a href={`mailto:${profile.email}`} className="contact-email">
             {profile.email} <ArrowIcon size={22} />
