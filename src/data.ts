@@ -9,9 +9,9 @@ export const profile = {
   x: 'https://x.com/ranjanxsumit',
   photo: 'sumit.jpg',
   resume: 'Sumit_Ranjan_Resume.pdf',
-  headline: 'I find the gaps in how teams run their networks, and design the AI systems that close them.',
+  headline: 'I work alongside enterprise teams, pick the one problem worth solving, and engineer the toil away.',
   intro:
-    "I'm an AI/ML Engineer at AMD. I find where network and security teams lose time or visibility, pick the use cases where AI and machine learning actually help, then architect and ship the whole system: LLM agents, anomaly detection and forecasting models, data pipelines, services and UI.",
+    "I'm an AI/ML Engineer at AMD. I collaborate with enterprise network, security and operations teams, observe the challenges each domain faces day to day, and take on one problem at a time that is worth solving. Then I solve it with software engineering: structured data, reliable services and jobs, ML models and AI agents that remove the manual work instead of just reporting on it.",
   focus: ['Agentic AI', 'LLMs & tool calling', 'Anomaly detection', 'Time-series forecasting', 'Predictive analytics', 'Human-in-the-loop AI'],
 }
 
@@ -24,12 +24,12 @@ export const stats = [
 
 export const workProcess = [
   {
-    step: 'Find the gap',
-    body: 'I start with the people doing the work: incidents, tickets, morning checklists and the spreadsheets they keep on the side. Wherever someone compensates by hand for missing software, there is a product gap.',
+    step: 'Observe the domain',
+    body: 'I work alongside the teams doing the job, from network and security to operations, and study their incidents, tickets, morning checklists and side spreadsheets. Wherever someone compensates by hand for missing software, there is a problem to engineer away.',
   },
   {
-    step: 'Pick the right use case',
-    body: 'I weigh each gap by hours it costs, operational risk, and whether trustworthy data exists to solve it. I pick the few with real leverage and leave the flashy ones that would not change anyone\u2019s day.',
+    step: 'Pick one problem worth solving',
+    body: 'I weigh each problem by the hours it costs, the operational risk and whether trustworthy data exists to solve it, then commit to one at a time. I define what \u201csolved\u201d means before writing any code.',
   },
   {
     step: 'Architect the solution',
@@ -47,6 +47,17 @@ export const principles = [
   { title: 'Systems should report on themselves', body: 'Jobs, pipelines and data quality get the same monitoring as the network they describe.' },
   { title: 'Design once, cover every vendor', body: 'Abstractions over vendor CLIs and data sources mean one workflow covers a mixed fleet.' },
 ]
+
+export const mentoring = {
+  title: 'Mentoring engineers to solve problems, not decorate them',
+  body: "I'm always available to my colleagues and interns, and I mentor them to think like engineers. A dashboard for leadership shows that a problem exists. Our job is to remove the human toil behind it with a structured solution.",
+  points: [
+    'Start from the toil a team lives with, not the chart someone asked for.',
+    'Pick one problem, and agree what \u201csolved\u201d looks like before writing code.',
+    'Build the structure first: clean data, reliable jobs, guarded automation, then a view on top.',
+    'Go back afterwards and check the manual work actually disappeared.',
+  ],
+}
 
 export type Feature = { title: string; body: string; tags: string[] }
 

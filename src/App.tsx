@@ -6,6 +6,7 @@ import {
   certificates,
   earlier,
   education,
+  mentoring,
   moreProjects,
   principles,
   profile,
@@ -177,6 +178,8 @@ function Hero() {
         <div className="hero-copy">
           <div className="badge reveal">
             <span className="status-dot" aria-hidden />
+            <span>Always available</span>
+            <span className="badge-sep" />
             <span className="badge-loc">
               <PinIcon /> {profile.location}
             </span>
@@ -355,7 +358,7 @@ function Work() {
 
 function Approach() {
   return (
-    <Section id="approach" eyebrow="How I work" title="From a gap nobody owns to a system in production">
+    <Section id="approach" eyebrow="How I work" title="From a team's real problem to a system in production">
       <ol className="process">
         {workProcess.map((p, i) => (
           <li key={p.step} className="process-step reveal">
@@ -375,6 +378,18 @@ function Approach() {
             </div>
           ))}
         </div>
+      </div>
+      <div className="mentoring reveal">
+        <div className="mentoring-intro">
+          <span className="mentoring-label">Mentoring</span>
+          <h3>{mentoring.title}</h3>
+          <p>{mentoring.body}</p>
+        </div>
+        <ol className="mentoring-points">
+          {mentoring.points.map((pt) => (
+            <li key={pt}>{pt}</li>
+          ))}
+        </ol>
       </div>
     </Section>
   )
