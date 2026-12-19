@@ -995,6 +995,83 @@ p {
   color: var(--mint);
 }
 
+/* Signature idea */
+.spotlight {
+  position: relative;
+  margin-top: 28px;
+  padding: 32px;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(139, 156, 255, 0.16), transparent 50%),
+    radial-gradient(circle at 0% 100%, rgba(124, 245, 196, 0.1), transparent 50%),
+    var(--surface);
+  isolation: isolate;
+}
+.spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 18px;
+  padding: 1px;
+  background: linear-gradient(135deg, var(--mint), rgba(139, 156, 255, 0.5) 40%, rgba(255, 255, 255, 0.06) 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+.spotlight-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mint);
+}
+.spotlight-label::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 10px var(--mint);
+}
+.spotlight-head h3 {
+  margin-top: 10px;
+  font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+}
+.spotlight-story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin-top: 8px;
+}
+.spotlight-story p:not(.pillar-label) {
+  margin-top: 4px;
+  font-size: 15px;
+}
+.spotlight-points {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 24px 0 18px;
+}
+.spotlight-point {
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(10, 11, 15, 0.5);
+}
+.spotlight-point h4 {
+  font-size: 0.98rem;
+}
+.spotlight-point p {
+  margin-top: 6px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
 /* Contribution */
 .contribution {
   margin-top: 28px;
@@ -1450,8 +1527,13 @@ p {
   }
   .skills,
   .principles,
-  .process {
+  .process,
+  .spotlight-points {
     grid-template-columns: repeat(2, 1fr);
+  }
+  .spotlight-story {
+    grid-template-columns: 1fr;
+    gap: 4px;
   }
   .process-step::after {
     display: none;
@@ -1493,8 +1575,12 @@ p {
   .features,
   .principles,
   .process,
+  .spotlight-points,
   .skills {
     grid-template-columns: 1fr;
+  }
+  .spotlight {
+    padding: 22px;
   }
   .contribution-metrics {
     grid-template-columns: repeat(2, 1fr);

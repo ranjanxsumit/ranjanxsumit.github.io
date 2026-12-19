@@ -9,11 +9,11 @@ export const profile = {
   x: 'https://x.com/ranjanxsumit',
   photo: 'sumit.jpg',
   resume: 'Sumit_Ranjan_Resume.pdf',
-  headline: 'I work alongside enterprise teams, understand what slows them down, and build software that gives them their time back.',
+  headline: 'I work alongside enterprise teams to find the gaps their industry has learned to live with, and build new kinds of software to close them.',
   intro:
-    "I'm an AI/ML Engineer at AMD. I collaborate with enterprise network, security and operations teams, observe the challenges each domain faces day to day, and focus on one problem at a time where software can make the biggest difference to their day. Then I address it through software engineering: structured data, reliable services and jobs, ML models and AI agents that remove the manual work instead of just reporting on it.",
+    "I'm an AI/ML Engineer at AMD. I collaborate with enterprise network, security and operations teams to understand the problems their whole industry still works around, from expertise locked in a few people's heads to platforms that cannot tell when their own data is wrong. Then I design new approaches through software engineering: AI agents that work inside live device sessions, ML that spots trouble early, and systems that verify themselves.",
   flow: [
-    { label: 'Observe', hint: 'Collect telemetry, logs and the toil teams live with' },
+    { label: 'Observe', hint: 'Telemetry, logs and how teams really work' },
     { label: 'Analyse', hint: 'Anomaly detection, forecasting and health scoring' },
     { label: 'Act', hint: 'Evidence-backed fixes with a human in the loop' },
     { label: 'Automate with agents', hint: 'AI agents that keep it fixed, safely' },
@@ -31,7 +31,7 @@ export const stats = [
 export const workProcess = [
   {
     step: 'Observe the domain',
-    body: 'I work alongside the teams doing the job, from network and security to operations, and study their incidents, tickets, morning checklists and side spreadsheets. Wherever someone compensates by hand for missing software, there is a problem to engineer away.',
+    body: 'I work alongside network, security and operations teams and study their incidents, tickets and workflows. I look for the gaps the whole industry has learned to live with, because those are where a new approach can change how the work is done.',
   },
   {
     step: 'Focus on one problem at a time',
@@ -56,12 +56,12 @@ export const principles = [
 
 export const mentoring = {
   title: 'Learning together with colleagues and interns',
-  body: "I'm always happy to pair with colleagues and interns, and I learn as much from those conversations as they do. One idea we keep coming back to: a dashboard earns its place only when it helps someone fix the problem. What matters is taking the manual work off people\u2019s plates with a structured solution.",
+  body: "I'm always happy to pair with colleagues and interns, and I learn as much from those conversations as they do. One idea we keep coming back to: a dashboard earns its place only when it helps someone fix the problem. What matters is solving the underlying problem with a well-engineered, structured solution.",
   points: [
-    'Start from the work a team does by hand every day.',
+    'Start from the real problem a team faces, not the feature someone asked for.',
     'Agree together on what \u201csolved\u201d looks like before writing code.',
     'Build the foundations first: clean data, reliable jobs and safe automation. Add a view where it helps someone act.',
-    'Check afterwards that the manual work actually went away.',
+    'Check afterwards that the problem is actually gone.',
   ],
 }
 
@@ -80,7 +80,7 @@ export const amd = {
   period: 'Nov 2025 — Present',
   location: 'Hyderabad, India',
   summary:
-    'On an enterprise network observability platform, a Python and React system with a fleet of background jobs and AI services, I own four product areas: I identified the gap, defined the use case, wrote the design and shipped each one to production.',
+    'On an enterprise network observability platform, a Python and React system with a fleet of background jobs and AI services, I own four product areas. For each one I identified an industry gap, designed a new approach and shipped it to production.',
   contribution: {
     caption: 'My contribution to the platform and its deployment repository since December 2025',
     metrics: [
@@ -96,11 +96,25 @@ export const amd = {
       { name: 'YAML', share: 1, color: '#ff8fab' },
     ],
   },
+  spotlight: {
+    label: 'Signature idea',
+    title: 'An AI pair engineer inside the live device session',
+    problem:
+      'Across the industry, network troubleshooting still happens alone in a terminal. Engineers juggle vendor-specific CLI syntax, and AI assistants sit in a separate window that cannot see the device or touch it.',
+    idea: 'I designed an agent that lives inside the live SSH session. It sees the same output the engineer sees, speaks every vendor\u2019s CLI, gathers its own evidence across devices and sites, explains what it found in plain English, and proposes the fix.',
+    points: [
+      { title: 'Inside the terminal, not beside it', body: 'The agent reads and runs commands in the same live session, so its answers rest on what the device says right now.' },
+      { title: 'One conversation across vendors and sites', body: 'Context follows the engineer from device to device, survives dropped connections and spans the whole fleet.' },
+      { title: 'Safety designed in', body: 'Read-only commands run freely, every change waits for an explicit Yes, and destructive commands are blocked.' },
+      { title: 'Expertise for everyone', body: 'Engineers who are not CLI specialists can investigate a live network in plain English and learn the commands as they go.' },
+    ],
+    tags: ['Agentic AI', 'LLM tool calling', 'Live SSH', 'Human-in-the-loop', 'Multi-vendor'],
+  },
   pillars: [
     {
       title: 'A platform that catches its own failures',
-      gap: 'Dashboards were only as good as the jobs feeding them, yet a silent job failure or a slowly degrading circuit surfaced only when someone noticed stale numbers or a site went down.',
-      useCase: 'Make the platform report on itself, and flag degrading trends while there is still time to act.',
+      gap: 'Observability platforms watch the network but rarely watch themselves. When a data pipeline fails silently, every view downstream quietly shows the wrong picture, and slow degradation goes unseen until something breaks.',
+      useCase: 'A platform that holds its own pipelines and data to the same standard as the network, and uses ML to flag trouble while there is still time to act.',
       features: [
         {
           title: 'Live jobs health view',
@@ -126,8 +140,8 @@ export const amd = {
     },
     {
       title: 'Agentic AI for network engineers',
-      gap: 'Troubleshooting meant many terminals, vendor-specific CLI syntax and copying output between tools, which locked out anyone who was not a CLI expert. A failover test needed several engineers on a bridge call.',
-      useCase: 'Put an agent between the engineer and the network that understands plain English, gathers evidence across devices and sites, and proposes the fix, but never acts unsupervised.',
+      gap: 'Network expertise is concentrated in a few people and in vendor-specific CLI syntax. Risky operations such as WAN failover depend on careful coordination, and general-purpose AI cannot see or act on a live network.',
+      useCase: 'Bring AI into the operational loop itself: agents that understand any vendor\u2019s CLI, reason over live evidence across devices and sites, and carry out multi-step operations only with human consent.',
       features: [
         {
           title: 'Natural-language device CLI',
@@ -153,8 +167,8 @@ export const amd = {
     },
     {
       title: 'Seeing the network as it really is',
-      gap: 'Topology lived in people\u2019s heads and outdated diagrams, and WAN health was checked by logging into routers one site at a time, so problems hid between checks.',
-      useCase: 'Draw the network from what devices report right now, and score every site continuously with one engine that understands every vendor.',
+      gap: 'Network diagrams go stale the day they are drawn, and multi-vendor WAN estates have no single, trustworthy view of health. Problems hide in the space between point-in-time checks.',
+      useCase: 'Derive topology from what devices report right now, score every site with one vendor-neutral engine, and let AI draft plans that deterministic checks verify before anyone relies on them.',
       features: [
         {
           title: 'Fleet-wide WAN health engine',
@@ -175,8 +189,8 @@ export const amd = {
     },
     {
       title: 'Network security and compliance',
-      gap: 'Firewall rule reviews, configuration audits and quarter-end health reports were spreadsheet exercises that took days and went stale the moment they were finished.',
-      useCase: 'Make security posture and compliance continuously visible, and turn findings straight into tickets instead of reports someone has to read.',
+      gap: 'Security posture and configuration compliance are usually judged in periodic audits, so drift can go unnoticed for months and findings arrive as reports rather than action.',
+      useCase: 'Continuous security and compliance visibility across vendors, with findings flowing straight into tracked work instead of documents someone has to read.',
       features: [
         {
           title: 'Firewall visibility',

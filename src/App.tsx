@@ -296,7 +296,7 @@ function Chips({ items }: { items: string[] }) {
 
 function Work() {
   return (
-    <Section id="work" eyebrow="Experience" title="Product areas I found, designed and shipped">
+    <Section id="work" eyebrow="Experience" title="Industry problems I've worked on">
       <div className="timeline">
         <article className="job reveal from-left">
           <JobHead {...amd} />
@@ -326,15 +326,47 @@ function Work() {
             <p className="contribution-caption">{amd.contribution.caption}</p>
           </div>
 
+          <section className="spotlight reveal from-right" aria-labelledby="spotlight-title">
+            <div className="spotlight-head">
+              <span className="spotlight-label">{amd.spotlight.label}</span>
+              <h3 id="spotlight-title">{amd.spotlight.title}</h3>
+            </div>
+            <div className="spotlight-story">
+              <div>
+                <p className="pillar-label">The industry problem</p>
+                <p className="muted">{amd.spotlight.problem}</p>
+              </div>
+              <div>
+                <p className="pillar-label">The idea</p>
+                <p>{amd.spotlight.idea}</p>
+              </div>
+            </div>
+            <div className="spotlight-points">
+              {amd.spotlight.points.map((p) => (
+                <div key={p.title} className="spotlight-point">
+                  <h4>{p.title}</h4>
+                  <p>{p.body}</p>
+                </div>
+              ))}
+            </div>
+            <div className="tags">
+              {amd.spotlight.tags.map((t) => (
+                <span key={t} className="tag">
+                  {t}
+                </span>
+              ))}
+            </div>
+          </section>
+
           <div className="pillars">
             {amd.pillars.map((pillar, i) => (
               <section key={pillar.title} className={`pillar reveal ${i % 2 ? 'from-right' : 'from-left'}`}>
                 <div className="pillar-intro">
                   <span className="pillar-index">Product area {String(i + 1).padStart(2, '0')}</span>
                   <h3>{pillar.title}</h3>
-                  <p className="pillar-label">The gap</p>
+                  <p className="pillar-label">The industry gap</p>
                   <p className="muted">{pillar.gap}</p>
-                  <p className="pillar-label">The use case I chose</p>
+                  <p className="pillar-label">The approach I designed</p>
                   <p className="pillar-vision">{pillar.useCase}</p>
                 </div>
                 <div className="features">
