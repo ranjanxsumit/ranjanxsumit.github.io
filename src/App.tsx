@@ -1,0 +1,490 @@
+import { useEffect, useState, type ReactNode } from 'react'
+import NetworkCanvas from './NetworkCanvas'
+import { ArrowIcon, DownloadIcon, GitHubIcon, LinkedInIcon, MailIcon, PinIcon } from './icons'
+import {
+  amd,
+  certificates,
+  earlier,
+  education,
+  moreProjects,
+  principles,
+  profile,
+  projects,
+  skills,
+  stats,
+  workProcess,
+} from './data'
+
+const NAV = [
+  { id: 'approach', label: 'Approach' },
+  { id: 'work', label: 'Work' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'education', label: 'Education' },
+  { id: 'contact', label: 'Contact' },
+]
+
+function useReveal() {
+  useEffect(() => {
+    const els = document.querySelectorAll('.reveal')
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('in')
+            io.unobserve(e.target)
+          }
+        }),
+      { threshold: 0.12 },
+    )
+    els.forEach((el) => io.observe(el))
+    return () => io.disconnect()
+  }, [])
+}
+
+function useActiveSection() {
+  const [active, setActive] = useState('')
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+      { rootMargin: '-45% 0px -50% 0px' },
+    )
+    NAV.forEach(({ id }) => {
+      const el = document.getElementById(id)
+      if (el) io.observe(el)
+    })
+    return () => io.disconnect()
+  }, [])
+  return active
+}
+
+function Section({ id, eyebrow, title, children }: { id: string; eyebrow: string; title: string; children: ReactNode }) {
+  return (
+    <section id={id} className="section">
+      <div className="container">
+        <header className="section-head reveal">
+          <span className="eyebrow">{eyebrow}</span>
+          <h2>{title}</h2>
+        </header>
+        {children}
+      </div>
+    </section>
+  )
+}
+
+function Nav() {
+  const active = useActiveSection()
+  const [scrolled, setScrolled] = useState(false)
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  return (
+    <nav className={`nav ${scrolled ? 'scrolled' : ''}`}>
+      <div className="container nav-inner">
+        <a href="#top" className="logo" aria-label="Back to top">
+          <span className="logo-mark">SR</span>
+          <span className="logo-name">{profile.name}</span>
+        </a>
+        <div className="nav-links">
+          {NAV.map((n) => (
+            <a key={n.id} href={`#${n.id}`} className={active === n.id ? 'active' : ''}>
+              {n.label}
+            </a>
+          ))}
+        </div>
+        <div className="nav-social">
+          <a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub">
+            <GitHubIcon />
+          </a>
+          <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
+            <LinkedInIcon />
+          </a>
+        </div>
+      </div>
+    </nav>
+  )
+}
+
+function Hero() {
+  return (
+    <header id="top" className="hero">
+      <NetworkCanvas />
+      <div className="hero-glow" aria-hidden />
+      <div className="container hero-inner">
+        <div className="hero-copy">
+          <div className="badge reveal">
+            <span className="status-dot" aria-hidden />
+            <span>
+              {profile.role} at <strong>{profile.company}</strong>
+            </span>
+            <span className="badge-sep" />
+            <span className="badge-loc">
+              <PinIcon /> {profile.location}
+            </span>
+          </div>
+          <h1 className="reveal">
+            Hi, I'm {profile.name.split(' ')[0]}.
+            <br />
+            <span className="gradient-text">{profile.headline}</span>
+          </h1>
+          <p className="lead reveal">{profile.intro}</p>
+          <div className="cta reveal">
+            <a href="#approach" className="btn primary">
+              How I work
+            </a>
+            <a href={profile.resume} target="_blank" rel="noreferrer" className="btn ghost">
+              <DownloadIcon size={16} /> Resume
+            </a>
+            <a href={`mailto:${profile.email}`} className="btn ghost">
+              <MailIcon size={16} /> Get in touch
+            </a>
+          </div>
+        </div>
+
+        <div className="hero-photo reveal">
+          <div className="photo-frame">
+            <img src={profile.photo} alt={`Portrait of ${profile.name}`} />
+          </div>
+          <div className="terminal" aria-label="Quick summary">
+            <div className="terminal-bar">
+              <span />
+              <span />
+              <span />
+              <em>~/sumit</em>
+            </div>
+            <pre>
+              <code>
+                <span className="t-prompt">$</span> cat approach.txt{'\n'}
+                <span className="t-out">find the gap → pick the use case</span>
+                {'\n'}
+                <span className="t-out">→ architect → ship → own it</span>
+                {'\n'}
+                <span className="t-prompt">$</span> git log --author=sumit | wc -l{'\n'}
+                <span className="t-accent">1,100+ commits · 350K+ lines</span> <span className="cursor" />
+              </code>
+            </pre>
+          </div>
+        </div>
+      </div>
+
+      <div className="container">
+        <dl className="stats reveal">
+          {stats.map((s) => (
+            <div key={s.label} className="stat">
+              <dt>{s.value}</dt>
+              <dd>{s.label}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </header>
+  )
+}
+
+function JobHead({ company, role, period, location }: { company: string; role: string; period: string; location: string }) {
+  return (
+    <div className="job-head">
+      <div>
+        <h3>{company}</h3>
+        <p className="job-role">{role}</p>
+      </div>
+      <div className="job-meta">
+        <span>{period}</span>
+        <span className="muted">{location}</span>
+      </div>
+    </div>
+  )
+}
+
+function Chips({ items }: { items: string[] }) {
+  return (
+    <div className="job-stack">
+      {items.map((s) => (
+        <span key={s} className="chip">
+          {s}
+        </span>
+      ))}
+    </div>
+  )
+}
+
+function Work() {
+  return (
+    <Section id="work" eyebrow="Experience" title="Product areas I found, designed and shipped">
+      <div className="timeline">
+        <article className="job reveal">
+          <JobHead {...amd} />
+          <p className="job-summary">{amd.summary}</p>
+
+          <div className="contribution">
+            <div className="contribution-metrics">
+              {amd.contribution.metrics.map((m) => (
+                <div key={m.label}>
+                  <strong>{m.value}</strong>
+                  <span>{m.label}</span>
+                </div>
+              ))}
+            </div>
+            <div className="lang-bar" role="img" aria-label="Languages by lines added">
+              {amd.contribution.languages.map((l) => (
+                <span key={l.name} style={{ width: `${l.share}%`, background: l.color }} />
+              ))}
+            </div>
+            <div className="lang-legend">
+              {amd.contribution.languages.map((l) => (
+                <span key={l.name}>
+                  <i style={{ background: l.color }} /> {l.name} <em>{l.share}%</em>
+                </span>
+              ))}
+            </div>
+            <p className="contribution-caption">{amd.contribution.caption}</p>
+          </div>
+
+          <div className="pillars">
+            {amd.pillars.map((pillar, i) => (
+              <section key={pillar.title} className="pillar reveal">
+                <div className="pillar-intro">
+                  <span className="pillar-index">Product area {String(i + 1).padStart(2, '0')}</span>
+                  <h3>{pillar.title}</h3>
+                  <p className="pillar-label">The gap</p>
+                  <p className="muted">{pillar.gap}</p>
+                  <p className="pillar-label">The use case I chose</p>
+                  <p className="pillar-vision">{pillar.useCase}</p>
+                </div>
+                <div className="features">
+                  <p className="features-label">What I designed and shipped</p>
+                  {pillar.features.map((f) => (
+                    <div key={f.title} className="feature">
+                      <h4>{f.title}</h4>
+                      <p>{f.body}</p>
+                      <div className="tags">
+                        {f.tags.map((t) => (
+                          <span key={t} className="tag">
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            ))}
+          </div>
+          <Chips items={amd.stack} />
+        </article>
+
+        {earlier.map((job) => (
+          <article key={job.company} className="job reveal">
+            <JobHead {...job} />
+            <p className="job-summary">{job.summary}</p>
+            <Chips items={job.stack} />
+          </article>
+        ))}
+      </div>
+    </Section>
+  )
+}
+
+function Approach() {
+  return (
+    <Section id="approach" eyebrow="How I work" title="From a gap nobody owns to a system in production">
+      <ol className="process">
+        {workProcess.map((p, i) => (
+          <li key={p.step} className="process-step reveal" style={{ transitionDelay: `${i * 70}ms` }}>
+            <span className="process-index">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{p.step}</h3>
+            <p>{p.body}</p>
+          </li>
+        ))}
+      </ol>
+      <div className="principles-block reveal">
+        <h3>Design principles I hold to</h3>
+        <div className="principles">
+          {principles.map((p) => (
+            <div key={p.title} className="principle">
+              <h4>{p.title}</h4>
+              <p>{p.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </Section>
+  )
+}
+
+function Projects() {
+  return (
+    <Section id="projects" eyebrow="Side projects" title="Things I've built on my own">
+      <div className="projects">
+        {projects.map((p) => (
+          <article key={p.name} className="project reveal">
+            <a href={p.live ?? p.repo} target="_blank" rel="noreferrer" className="project-shot">
+              <img src={p.image} alt={`${p.name} screenshot`} loading="lazy" />
+            </a>
+            <div className="project-body">
+              <h3>{p.name}</h3>
+              <p className="project-blurb">{p.blurb}</p>
+              <ul>
+                {p.points.map((pt) => (
+                  <li key={pt}>{pt}</li>
+                ))}
+              </ul>
+              <div className="tags">
+                {p.tags.map((t) => (
+                  <span key={t} className="tag">
+                    {t}
+                  </span>
+                ))}
+              </div>
+              <div className="project-links">
+                {p.live && (
+                  <a href={p.live} target="_blank" rel="noreferrer">
+                    Live demo <ArrowIcon size={14} />
+                  </a>
+                )}
+                <a href={p.repo} target="_blank" rel="noreferrer">
+                  <GitHubIcon size={14} /> Source
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div className="more reveal">
+        <h3>More on GitHub</h3>
+        <ul className="more-list">
+          {moreProjects.map((p) => (
+            <li key={p.name}>
+              <a href={p.live ?? p.repo} target="_blank" rel="noreferrer" className="more-item">
+                <div>
+                  <strong>{p.name}</strong>
+                  <span>{p.note}</span>
+                </div>
+                <div className="more-tags">
+                  {p.tags.map((t) => (
+                    <span key={t}>{t}</span>
+                  ))}
+                  <ArrowIcon size={14} />
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Section>
+  )
+}
+
+function Skills() {
+  return (
+    <Section id="skills" eyebrow="Toolbox" title="What I work with">
+      <div className="skills">
+        {skills.map((g) => (
+          <div key={g.group} className="skill-group reveal">
+            <h3>{g.group}</h3>
+            <div className="chips">
+              {g.items.map((s) => (
+                <span key={s} className="chip">
+                  {s}
+                </span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </Section>
+  )
+}
+
+function Education() {
+  return (
+    <Section id="education" eyebrow="Background" title="Education & certificates">
+      <div className="edu-grid">
+        <div className="edu-list">
+          {education.map((e) => (
+            <div key={e.school} className="edu reveal">
+              <div className="edu-top">
+                <h3>{e.school}</h3>
+                <span className="muted mono">{e.period}</span>
+              </div>
+              <p className="edu-degree">{e.degree}</p>
+              <p className="muted">
+                {e.detail} · {e.location}
+              </p>
+            </div>
+          ))}
+        </div>
+        <div className="certs reveal">
+          <h3>Certificates</h3>
+          <ul>
+            {certificates.map((c) => (
+              <li key={c.name}>
+                <a href={c.url} target="_blank" rel="noreferrer">
+                  {c.name} <ArrowIcon size={13} />
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p className="certs-note">Verified certifications from freeCodeCamp</p>
+        </div>
+      </div>
+    </Section>
+  )
+}
+
+function Contact() {
+  return (
+    <section id="contact" className="section contact">
+      <div className="container">
+        <div className="contact-card reveal">
+          <span className="eyebrow">Contact</span>
+          <h2>Have a problem worth solving?</h2>
+          <p className="lead">
+            I enjoy the messy start of a product: working out what is really broken, which use case matters, and what the
+            system should look like. If that sounds like your team, let's talk.
+          </p>
+          <a href={`mailto:${profile.email}`} className="contact-email">
+            {profile.email} <ArrowIcon size={22} />
+          </a>
+          <div className="contact-social">
+            <a href={profile.linkedin} target="_blank" rel="noreferrer" className="btn ghost">
+              <LinkedInIcon size={16} /> LinkedIn
+            </a>
+            <a href={profile.github} target="_blank" rel="noreferrer" className="btn ghost">
+              <GitHubIcon size={16} /> GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export default function App() {
+  useReveal()
+  return (
+    <>
+      <Nav />
+      <main>
+        <Hero />
+        <Approach />
+        <Work />
+        <Projects />
+        <Skills />
+        <Education />
+        <Contact />
+      </main>
+      <footer className="footer">
+        <div className="container footer-inner">
+          <span>© {new Date().getFullYear()} {profile.name}</span>
+          <span className="muted">Built with React and Vite · Hosted on GitHub Pages</span>
+        </div>
+      </footer>
+    </>
+  )
+}
