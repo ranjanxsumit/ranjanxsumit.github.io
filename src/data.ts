@@ -6,6 +6,7 @@ export const profile = {
   email: 'ranjanxsumit@gmail.com',
   github: 'https://github.com/ranjanxsumit',
   linkedin: 'https://www.linkedin.com/in/ranjanxsumit/',
+  x: 'https://x.com/ranjanxsumit',
   photo: 'sumit.jpg',
   resume: 'Sumit_Ranjan_Resume.pdf',
   headline: 'I find the gaps in how teams run their networks, and design the AI systems that close them.',

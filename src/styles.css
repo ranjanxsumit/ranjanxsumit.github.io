@@ -272,15 +272,93 @@ p {
   gap: 4px;
 }
 .hero h1 {
-  margin-top: 24px;
-  font-size: clamp(2.3rem, 4.6vw, 3.6rem);
+  margin-top: 22px;
+  font-size: clamp(2.4rem, 4.8vw, 3.8rem);
   font-weight: 700;
 }
-.hero h1 .gradient-text {
-  display: inline-block;
-  margin-top: 6px;
-  font-size: 0.78em;
-  line-height: 1.18;
+.hero-name {
+  background: linear-gradient(180deg, #ffffff 30%, #b9c0d4);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+.role {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 18px;
+  padding: 12px 22px;
+  border-radius: 14px;
+  background: rgba(14, 16, 22, 0.85);
+  isolation: isolate;
+}
+.role::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: 15px;
+  padding: 1.5px;
+  background: conic-gradient(from var(--angle), var(--mint), var(--iris), rgba(139, 156, 255, 0.1), var(--mint));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: spin-border 6s linear infinite;
+}
+.role::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  border-radius: 14px;
+  box-shadow: 0 0 40px -6px rgba(124, 245, 196, 0.35);
+}
+@keyframes spin-border {
+  to { --angle: 360deg; }
+}
+.role-title {
+  font-family: var(--display);
+  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  background: linear-gradient(90deg, var(--mint), var(--iris));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.role-at {
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--faint);
+}
+.role-company {
+  font-family: var(--display);
+  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text);
+}
+@media (prefers-reduced-motion: reduce) {
+  .role::before {
+    animation: none;
+  }
+}
+
+.tagline {
+  margin-top: 22px;
+  max-width: 600px;
+  font-family: var(--display);
+  font-size: clamp(1.45rem, 2.6vw, 2.05rem);
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
 }
 .lead {
   margin-top: 20px;
@@ -1101,8 +1179,8 @@ p {
   .contact-card {
     padding: 44px 22px;
   }
-  .badge-sep,
-  .badge-loc {
-    display: none;
+  .role {
+    gap: 8px;
+    padding: 10px 16px;
   }
 }

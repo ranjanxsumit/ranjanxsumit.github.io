@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import NetworkCanvas from './NetworkCanvas'
-import { ArrowIcon, DownloadIcon, GitHubIcon, LinkedInIcon, MailIcon, PinIcon } from './icons'
+import { ArrowIcon, DownloadIcon, GitHubIcon, LinkedInIcon, MailIcon, PinIcon, XIcon } from './icons'
 import {
   amd,
   certificates,
@@ -103,6 +103,9 @@ function Nav() {
           <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
             <LinkedInIcon />
           </a>
+          <a href={profile.x} target="_blank" rel="noreferrer" aria-label="X">
+            <XIcon size={16} />
+          </a>
         </div>
       </div>
     </nav>
@@ -118,19 +121,19 @@ function Hero() {
         <div className="hero-copy">
           <div className="badge reveal">
             <span className="status-dot" aria-hidden />
-            <span>
-              {profile.role} at <strong>{profile.company}</strong>
-            </span>
-            <span className="badge-sep" />
             <span className="badge-loc">
               <PinIcon /> {profile.location}
             </span>
           </div>
           <h1 className="reveal">
-            Hi, I'm {profile.name.split(' ')[0]}.
-            <br />
-            <span className="gradient-text">{profile.headline}</span>
+            Hi, I'm <span className="hero-name">{profile.name}</span>.
           </h1>
+          <div className="role reveal">
+            <span className="role-title">{profile.role}</span>
+            <span className="role-at">at</span>
+            <span className="role-company">{profile.company}</span>
+          </div>
+          <p className="tagline gradient-text reveal">{profile.headline}</p>
           <p className="lead reveal">{profile.intro}</p>
           <ul className="focus reveal" aria-label="Focus areas">
             {profile.focus.map((f) => (
@@ -462,6 +465,9 @@ function Contact() {
             </a>
             <a href={profile.github} target="_blank" rel="noreferrer" className="btn ghost">
               <GitHubIcon size={16} /> GitHub
+            </a>
+            <a href={profile.x} target="_blank" rel="noreferrer" className="btn ghost">
+              <XIcon size={15} /> X
             </a>
           </div>
         </div>
