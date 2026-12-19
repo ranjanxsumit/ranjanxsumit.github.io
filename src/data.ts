@@ -55,13 +55,13 @@ export const principles = [
 ]
 
 export const mentoring = {
-  title: 'Mentoring engineers to solve problems, not decorate them',
-  body: "I'm always available to my colleagues and interns, and I mentor them to think like engineers. A dashboard for leadership shows that a problem exists. Our job is to remove the human toil behind it with a structured solution.",
+  title: 'Learning together with colleagues and interns',
+  body: "I'm always happy to pair with colleagues and interns, and I learn as much from those conversations as they do. One idea we keep coming back to: a dashboard earns its place only when it helps someone fix the problem. What matters is taking the manual work off people\u2019s plates with a structured solution.",
   points: [
-    'Start from the toil a team lives with, not the chart someone asked for.',
-    'Pick one problem, and agree what \u201csolved\u201d looks like before writing code.',
-    'Build the structure first: clean data, reliable jobs, guarded automation, then a view on top.',
-    'Go back afterwards and check the manual work actually disappeared.',
+    'Start from the work a team does by hand every day.',
+    'Agree together on what \u201csolved\u201d looks like before writing code.',
+    'Build the foundations first: clean data, reliable jobs and safe automation. Add a view where it helps someone act.',
+    'Check afterwards that the manual work actually went away.',
   ],
 }
 

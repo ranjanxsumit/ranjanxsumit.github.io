@@ -396,7 +396,7 @@ function Approach() {
       </div>
       <div className="mentoring reveal from-right">
         <div className="mentoring-intro">
-          <span className="mentoring-label">Mentoring</span>
+          <span className="mentoring-label">Mentoring &amp; learning</span>
           <h3>{mentoring.title}</h3>
           <p>{mentoring.body}</p>
         </div>
