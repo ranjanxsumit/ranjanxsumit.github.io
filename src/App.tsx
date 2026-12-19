@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import NetworkCanvas from './NetworkCanvas'
 import { ArrowIcon, DownloadIcon, GitHubIcon, LinkedInIcon, MailIcon, PinIcon, XIcon } from './icons'
 import {
@@ -24,32 +24,36 @@ const NAV = [
   { id: 'contact', label: 'Contact' },
 ]
 
+const SECTIONS = [{ id: 'top', label: 'Intro' }, ...NAV]
+
 function useReveal() {
   useEffect(() => {
-    const els = document.querySelectorAll('.reveal')
     const io = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add('in')
-            io.unobserve(e.target)
-          }
-        }),
-      { threshold: 0.12 },
+      (entries) => {
+        let order = 0
+        for (const e of entries) {
+          if (!e.isIntersecting) continue
+          const el = e.target as HTMLElement
+          el.style.setProperty('--d', `${Math.min(order++, 8) * 90}ms`)
+          el.classList.add('in')
+          io.unobserve(el)
+        }
+      },
+      { threshold: 0.1, rootMargin: '0px 0px -8% 0px' },
     )
-    els.forEach((el) => io.observe(el))
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el))
     return () => io.disconnect()
   }, [])
 }
 
 function useActiveSection() {
-  const [active, setActive] = useState('')
+  const [active, setActive] = useState('top')
   useEffect(() => {
     const io = new IntersectionObserver(
       (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
       { rootMargin: '-45% 0px -50% 0px' },
     )
-    NAV.forEach(({ id }) => {
+    SECTIONS.forEach(({ id }) => {
       const el = document.getElementById(id)
       if (el) io.observe(el)
     })
@@ -58,13 +62,66 @@ function useActiveSection() {
   return active
 }
 
+function ScrollProgress() {
+  const bar = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      bar.current?.style.setProperty('transform', `scaleX(${max > 0 ? window.scrollY / max : 0})`)
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [])
+  return <div ref={bar} className="scroll-progress" aria-hidden />
+}
+
+function Ambient({ active }: { active: string }) {
+  return (
+    <div className="ambient" data-section={active} aria-hidden>
+      <span className="blob blob-a" />
+      <span className="blob blob-b" />
+    </div>
+  )
+}
+
+function SectionRail({ active }: { active: string }) {
+  return (
+    <nav className="rail" aria-label="Sections">
+      {SECTIONS.map((s, i) => (
+        <a key={s.id} href={`#${s.id}`} className={active === s.id ? 'active' : ''} aria-label={s.label}>
+          <span className="rail-label">
+            <em>{String(i + 1).padStart(2, '0')}</em> {s.label}
+          </span>
+          <span className="rail-dot" />
+        </a>
+      ))}
+    </nav>
+  )
+}
+
 function Section({ id, eyebrow, title, children }: { id: string; eyebrow: string; title: string; children: ReactNode }) {
+  const index = SECTIONS.findIndex((s) => s.id === id) + 1
   return (
     <section id={id} className="section">
       <div className="container">
         <header className="section-head reveal">
-          <span className="eyebrow">{eyebrow}</span>
-          <h2>{title}</h2>
+          <span className="eyebrow">
+            <b>{String(index).padStart(2, '0')}</b> {eyebrow}
+          </span>
+          <h2>
+            <span className="h2-inner">{title}</span>
+          </h2>
         </header>
         {children}
       </div>
@@ -72,8 +129,7 @@ function Section({ id, eyebrow, title, children }: { id: string; eyebrow: string
   )
 }
 
-function Nav() {
-  const active = useActiveSection()
+function Nav({ active }: { active: string }) {
   const [scrolled, setScrolled] = useState(false)
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12)
@@ -228,7 +284,7 @@ function Work() {
           <JobHead {...amd} />
           <p className="job-summary">{amd.summary}</p>
 
-          <div className="contribution">
+          <div className="contribution reveal">
             <div className="contribution-metrics">
               {amd.contribution.metrics.map((m) => (
                 <div key={m.label}>
@@ -266,7 +322,7 @@ function Work() {
                 <div className="features">
                   <p className="features-label">What I designed and shipped</p>
                   {pillar.features.map((f) => (
-                    <div key={f.title} className="feature">
+                    <div key={f.title} className="feature reveal">
                       <h4>{f.title}</h4>
                       <p>{f.body}</p>
                       <div className="tags">
@@ -302,7 +358,7 @@ function Approach() {
     <Section id="approach" eyebrow="How I work" title="From a gap nobody owns to a system in production">
       <ol className="process">
         {workProcess.map((p, i) => (
-          <li key={p.step} className="process-step reveal" style={{ transitionDelay: `${i * 70}ms` }}>
+          <li key={p.step} className="process-step reveal">
             <span className="process-index">{String(i + 1).padStart(2, '0')}</span>
             <h3>{p.step}</h3>
             <p>{p.body}</p>
@@ -313,7 +369,7 @@ function Approach() {
         <h3>Design principles I hold to</h3>
         <div className="principles">
           {principles.map((p) => (
-            <div key={p.title} className="principle">
+            <div key={p.title} className="principle reveal">
               <h4>{p.title}</h4>
               <p>{p.body}</p>
             </div>
@@ -449,9 +505,13 @@ function Contact() {
   return (
     <section id="contact" className="section contact">
       <div className="container">
-        <div className="contact-card reveal">
-          <span className="eyebrow">Contact</span>
-          <h2>Have a problem worth solving?</h2>
+        <div className="contact-card section-head reveal">
+          <span className="eyebrow">
+            <b>{String(SECTIONS.length).padStart(2, '0')}</b> Contact
+          </span>
+          <h2>
+            <span className="h2-inner">Have a problem worth solving?</span>
+          </h2>
           <p className="lead">
             I enjoy the messy start of a problem: working out what is really broken, where AI and ML genuinely help, and
             what the system should look like. If that sounds like your team, let's talk.
@@ -478,9 +538,13 @@ function Contact() {
 
 export default function App() {
   useReveal()
+  const active = useActiveSection()
   return (
     <>
-      <Nav />
+      <ScrollProgress />
+      <Ambient active={active} />
+      <SectionRail active={active} />
+      <Nav active={active} />
       <main>
         <Hero />
         <Approach />
@@ -493,7 +557,6 @@ export default function App() {
       <footer className="footer">
         <div className="container footer-inner">
           <span>© {new Date().getFullYear()} {profile.name}</span>
-          <span className="muted">Built with React and Vite · Hosted on GitHub Pages</span>
         </div>
       </footer>
     </>
