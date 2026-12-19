@@ -1,6 +1,6 @@
-# react-portfolio
+# sumit-ranjan
 
-My personal site: https://ranjanxsumit.github.io/react-portfolio/
+My personal site: https://ranjanxsumit.github.io/sumit-ranjan/
 
 It's a single page covering how I work, what I've built at work and on my own, and how to reach me. Built with React, TypeScript and Vite, with plain CSS. No UI library.
 
@@ -27,4 +27,4 @@ Then open http://localhost:5173.
 
 ## Deploying
 
-Pushing to `main` runs `.github/workflows/deploy.yml`, which builds the site and publishes `dist/` to the `gh-pages` branch. GitHub Pages serves that branch. The Vite config uses a relative base path, so the build works whether the site lives at the root of a domain or under `/react-portfolio/`.
+Pushing to `main` runs `.github/workflows/deploy.yml`, which builds the site and publishes `dist/` to the `gh-pages` branch. GitHub Pages serves that branch. The Vite config uses a relative base path, so the build works whether the site lives at the root of a domain or under `/sumit-ranjan/`.
