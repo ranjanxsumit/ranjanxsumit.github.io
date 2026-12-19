@@ -1368,6 +1368,10 @@ p {
   background: var(--surface);
   transition: border-color 0.25s, transform 0.25s;
 }
+/* The grid's first child is the label, so an odd number of features ends on an even child */
+.features > .feature:last-child:nth-child(even) {
+  grid-column: 1 / -1;
+}
 .feature:hover {
   border-color: rgba(124, 245, 196, 0.28);
   transform: translateY(-2px);
