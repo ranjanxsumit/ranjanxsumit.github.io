@@ -1,6 +1,6 @@
 export const profile = {
   name: 'Sumit Ranjan',
-  role: 'AI/ML Engineer 1',
+  role: 'AI/ML Engineer',
   company: 'AMD',
   location: 'Hyderabad, India',
   email: 'ranjanxsumit@gmail.com',
@@ -11,7 +11,7 @@ export const profile = {
   resume: 'Sumit_Ranjan_Resume.pdf',
   headline: 'I work alongside enterprise teams to find the gaps their industry has learned to live with, and build new kinds of software to close them.',
   intro:
-    "I'm an AI/ML Engineer at AMD. I collaborate with enterprise network, security and operations teams to understand the problems their whole industry still works around, from expertise locked in a few people's heads to platforms that cannot tell when their own data is wrong. Then I design new approaches through software engineering: AI agents that work inside live device sessions, ML that spots trouble early, and systems that verify themselves.",
+    "I'm an AI/ML Engineer. I collaborate with enterprise network, security and operations teams to understand the problems their whole industry still works around, from expertise locked in a few people's heads to platforms that cannot tell when their own data is wrong. Then I design new approaches through software engineering: AI agents that work inside live device sessions, ML that spots trouble early, and systems that verify themselves.",
   flow: [
     { label: 'Observe', hint: 'Telemetry, logs and how teams really work' },
     { label: 'Analyse', hint: 'Anomaly detection, forecasting and health scoring' },
@@ -110,7 +110,7 @@ export type Pillar = {
 
 export const amd = {
   company: 'AMD',
-  role: 'AI/ML Engineer 1',
+  role: 'AI/ML Engineer',
   period: 'Nov 2025 — Present',
   location: 'Hyderabad, India',
   summary:
