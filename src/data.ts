@@ -65,6 +65,40 @@ export const mentoring = {
   ],
 }
 
+export const reliability = {
+  intro:
+    'Shipping is half the job. When production misbehaves, I own the investigation from the first alert to the fix, calmly and with evidence, and I make sure the same failure gets caught earlier next time.',
+  incident: [
+    {
+      step: 'Scope the impact',
+      body: 'Check health views, job status and alerts to see what is affected, since when, and whether users are seeing it.',
+    },
+    {
+      step: 'Read the logs where they live',
+      body: 'Inspect pods, events and logs in Kubernetes: crash loops, OOM kills, failed CronJobs, image or config drift between environments.',
+    },
+    {
+      step: 'Follow it into the data layer',
+      body: 'Trace slow or stuck APIs to the queries behind them: lock waits, long-running sessions, exhausted connection pools. Work with the DBA team to safely kill blocking sessions, then fix the query, index or batch size.',
+    },
+    {
+      step: 'Fix forward, then prevent repeats',
+      body: 'Ship the fix through the pipeline, then add the guard, alert, test or timeout that would have caught it sooner, and write down what happened.',
+    },
+  ],
+  delivery: {
+    title: 'CI/CD and releases',
+    body: 'I maintain the pipelines that take code to production, so a fix can ship safely within minutes.',
+    points: [
+      'GitHub Actions workflows that build container images and deploy services and CronJobs to Kubernetes',
+      'Separate dev and prod configuration, with jobs enabled or suspended per environment',
+      'Versioned database migrations that ship alongside each release',
+      'Feature flags for gradual, reversible rollouts',
+    ],
+  },
+  tools: ['Kubernetes', 'kubectl', 'Docker / Podman', 'GitHub Actions', 'MySQL', 'Dremio', 'Redis', 'Structured logging'],
+}
+
 export type Feature = { title: string; body: string; tags: string[] }
 
 export type Pillar = {
@@ -172,7 +206,7 @@ export const amd = {
       features: [
         {
           title: 'Fleet-wide WAN health engine',
-          body: 'Reads routers from five vendors in parallel, scores every circuit and point-to-point link, re-checks a site automatically when one of its circuits goes down, and writes an AI summary and comparison for each report.',
+          body: 'Reads routers across a multi-vendor estate in parallel, scores every circuit and point-to-point link, re-checks a site automatically when one of its circuits goes down, and writes an AI summary and comparison for each report.',
           tags: ['Python', 'Concurrency', 'Parsing'],
         },
         {
@@ -320,8 +354,8 @@ export const skills = [
   { group: 'Backend & web', items: ['FastAPI', 'Flask', 'Node.js', 'Express', 'React', 'Next.js', 'Socket.io', 'WebRTC'] },
   { group: 'AI & ML', items: ['Agentic workflows', 'LLM tool calling', 'NL → CLI', 'Anomaly detection', 'Forecasting', 'Prompt design'] },
   { group: 'Networking & security', items: ['Multi-vendor CLI', 'SSH automation', 'BGP · VRF · HSRP', 'SD-WAN & failover', 'Firewall policy & NAT', 'Config compliance'] },
-  { group: 'Data & observability', items: ['MySQL', 'PostgreSQL', 'MongoDB', 'Redis', 'Dremio', 'Health scoring', 'Job monitoring'] },
-  { group: 'DevOps', items: ['Docker', 'Kubernetes', 'CronJobs', 'GitHub Actions', 'AWS', 'Google Cloud', 'Linux'] },
+  { group: 'Data & observability', items: ['MySQL', 'PostgreSQL', 'MongoDB', 'Redis', 'Dremio', 'Query tuning', 'Health scoring', 'Job monitoring'] },
+  { group: 'DevOps & reliability', items: ['Kubernetes debugging', 'CI/CD pipelines', 'GitHub Actions', 'Docker', 'CronJobs', 'Incident response', 'AWS', 'Google Cloud', 'Linux'] },
 ]
 
 export const education = [

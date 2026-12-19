@@ -12,6 +12,7 @@ import {
   principles,
   profile,
   projects,
+  reliability,
   skills,
   stats,
   workProcess,
@@ -20,6 +21,7 @@ import {
 const NAV = [
   { id: 'approach', label: 'Approach' },
   { id: 'work', label: 'Work' },
+  { id: 'reliability', label: 'Reliability' },
   { id: 'projects', label: 'Projects' },
   { id: 'skills', label: 'Skills' },
   { id: 'education', label: 'Education' },
@@ -486,6 +488,43 @@ function Approach() {
   )
 }
 
+function Reliability() {
+  return (
+    <Section id="reliability" eyebrow="Reliability" title="Owning it in production">
+      <p className="section-intro reveal from-left">{reliability.intro}</p>
+      <div className="reliability">
+        <ol className="incident">
+          {reliability.incident.map((s, i) => (
+            <li key={s.step} className="incident-step reveal from-left">
+              <span className="incident-index">{String(i + 1).padStart(2, '0')}</span>
+              <div>
+                <h3>{s.step}</h3>
+                <p>{s.body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <div className="delivery reveal from-right">
+          <h3>{reliability.delivery.title}</h3>
+          <p className="muted">{reliability.delivery.body}</p>
+          <ul>
+            {reliability.delivery.points.map((pt) => (
+              <li key={pt}>{pt}</li>
+            ))}
+          </ul>
+          <div className="tags">
+            {reliability.tools.map((t) => (
+              <span key={t} className="tag">
+                {t}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </Section>
+  )
+}
+
 function Projects() {
   return (
     <Section id="projects" eyebrow="Side projects" title="Things I've built on my own">
@@ -655,6 +694,7 @@ export default function App() {
         <Hero />
         <Approach />
         <Work />
+        <Reliability />
         <Projects />
         <Skills />
         <Education />
