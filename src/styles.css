@@ -11,9 +11,76 @@
   --mint: #7cf5c4;
   --iris: #8b9cff;
   --radius: 16px;
-  --display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --display: 'Inter Tight', 'Inter', system-ui, sans-serif;
   --body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', monospace;
+  --nav-bg: rgba(10, 11, 15, 0.72);
+  --inset: rgba(10, 11, 15, 0.45);
+  --glass: rgba(18, 20, 27, 0.7);
+  --glass-strong: rgba(14, 16, 22, 0.9);
+  --hover: rgba(255, 255, 255, 0.05);
+  --subtle: rgba(255, 255, 255, 0.02);
+  --border-hover: rgba(255, 255, 255, 0.28);
+  --dot: rgba(255, 255, 255, 0.18);
+  --on-mint: #071510;
+  --mint-hover: #9af8d3;
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --bg: #f6f7fb;
+  --bg-2: #eef0f6;
+  --surface: #ffffff;
+  --surface-2: #f3f4f9;
+  --border: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(15, 23, 42, 0.14);
+  --text: #0f172a;
+  --muted: #4b5565;
+  --faint: #8a93a5;
+  --mint: #0c9b6c;
+  --iris: #4f5bd5;
+  --nav-bg: rgba(246, 247, 251, 0.78);
+  --inset: rgba(241, 243, 248, 0.8);
+  --glass: rgba(255, 255, 255, 0.75);
+  --glass-strong: rgba(255, 255, 255, 0.95);
+  --hover: rgba(15, 23, 42, 0.05);
+  --subtle: rgba(15, 23, 42, 0.02);
+  --border-hover: rgba(15, 23, 42, 0.25);
+  --dot: rgba(15, 23, 42, 0.18);
+  --on-mint: #ffffff;
+  --mint-hover: #0a8a5f;
+  color-scheme: light;
+}
+[data-theme='light'] .ambient {
+  opacity: 0.55;
+}
+[data-theme='light'] .job,
+[data-theme='light'] .project,
+[data-theme='light'] .skill-group,
+[data-theme='light'] .edu,
+[data-theme='light'] .certs,
+[data-theme='light'] .process-step,
+[data-theme='light'] .contact-card {
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.12);
+}
+
+/* The terminal card keeps its dark look in both themes */
+.terminal {
+  --text: #e8eaf0;
+  --muted: #9097a6;
+  --faint: #626a7a;
+  --mint: #7cf5c4;
+  --iris: #8b9cff;
+  --border: rgba(255, 255, 255, 0.07);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  color: var(--text);
+}
+
+/* Theme switch: circular reveal from the toggle (View Transitions) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 *,
@@ -264,7 +331,7 @@ p {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.18);
+  background: var(--dot);
   transition: background 0.3s, height 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.3s;
 }
 .rail a.active .rail-dot {
@@ -279,7 +346,7 @@ p {
   font-family: var(--mono);
   font-size: 11px;
   color: var(--text);
-  background: rgba(14, 16, 22, 0.9);
+  background: var(--glass-strong);
   border: 1px solid var(--border);
   opacity: 0;
   translate: 6px 0;
@@ -337,7 +404,7 @@ p {
   border-bottom: 1px solid transparent;
 }
 .nav.scrolled {
-  background: rgba(10, 11, 15, 0.72);
+  background: var(--nav-bg);
   backdrop-filter: blur(14px);
   border-bottom-color: var(--border);
 }
@@ -388,7 +455,7 @@ p {
 .nav-links a:hover,
 .nav-links a.active {
   color: var(--text);
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--hover);
 }
 .nav-social {
   display: flex;
@@ -403,9 +470,34 @@ p {
   color: var(--muted);
   transition: color 0.2s, background 0.2s;
 }
+.nav-sep {
+  width: 1px;
+  height: 18px;
+  margin: 0 4px;
+  align-self: center;
+  background: var(--border-strong);
+}
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--muted);
+  background: var(--subtle);
+  cursor: pointer;
+  transition: color 0.2s, background 0.2s, border-color 0.2s, rotate 0.4s;
+}
+.theme-toggle:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+  rotate: 20deg;
+}
 .nav-social a:hover {
   color: var(--text);
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--hover);
 }
 
 /* Hero */
@@ -446,7 +538,7 @@ p {
   padding: 5px 14px 5px 5px;
   border: 1px solid var(--border-strong);
   border-radius: 999px;
-  background: rgba(18, 20, 27, 0.7);
+  background: var(--glass);
   backdrop-filter: blur(6px);
   font-size: 13px;
   color: var(--muted);
@@ -505,82 +597,37 @@ p {
 }
 .hero h1 {
   margin-top: 22px;
-  font-size: clamp(2.4rem, 4.8vw, 3.8rem);
-  font-weight: 700;
+  font-size: clamp(2.3rem, 4.4vw, 3.4rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
 }
 .hero-name {
-  background: linear-gradient(180deg, #ffffff 30%, #b9c0d4);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--text);
 }
 
-@property --angle {
-  syntax: '<angle>';
-  initial-value: 0deg;
-  inherits: false;
-}
 .role {
-  position: relative;
   display: inline-flex;
-  align-items: baseline;
-  gap: 12px;
-  margin-top: 18px;
-  padding: 12px 22px;
-  border-radius: 14px;
-  background: rgba(14, 16, 22, 0.85);
-  isolation: isolate;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+  font-weight: 500;
+  color: var(--text);
 }
 .role::before {
   content: '';
-  position: absolute;
-  inset: -1px;
-  z-index: -1;
-  border-radius: 15px;
-  padding: 1.5px;
-  background: conic-gradient(from var(--angle), var(--mint), var(--iris), rgba(139, 156, 255, 0.1), var(--mint));
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  animation: spin-border 6s linear infinite;
-}
-.role::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  border-radius: 14px;
-  box-shadow: 0 0 40px -6px rgba(124, 245, 196, 0.35);
-}
-@keyframes spin-border {
-  to { --angle: 360deg; }
-}
-.role-title {
-  font-family: var(--display);
-  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  background: linear-gradient(90deg, var(--mint), var(--iris));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  width: 18px;
+  height: 2px;
+  margin-right: 4px;
+  border-radius: 2px;
+  background: var(--mint);
 }
 .role-at {
-  font-family: var(--mono);
-  font-size: 14px;
   color: var(--faint);
+  font-weight: 400;
 }
 .role-company {
-  font-family: var(--display);
-  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  color: var(--text);
-}
-@media (prefers-reduced-motion: reduce) {
-  .role::before {
-    animation: none;
-  }
+  font-weight: 600;
 }
 
 .flow {
@@ -689,19 +736,19 @@ p {
   transform: translateY(-1px);
 }
 .btn.primary {
-  color: #071510;
+  color: var(--on-mint);
   background: var(--mint);
 }
 .btn.primary:hover {
-  background: #9af8d3;
+  background: var(--mint-hover);
 }
 .btn.ghost {
   border: 1px solid var(--border-strong);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--subtle);
 }
 .btn.ghost:hover {
-  border-color: rgba(255, 255, 255, 0.28);
-  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--border-hover);
+  background: var(--hover);
 }
 
 .terminal {
@@ -768,7 +815,7 @@ p {
   margin: 72px 0 0;
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  background: rgba(18, 20, 27, 0.6);
+  background: var(--glass);
   backdrop-filter: blur(6px);
 }
 .stat {
@@ -830,7 +877,7 @@ p {
   border-radius: 999px;
   font-size: 13.5px;
   color: var(--text);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--subtle);
   transition: border-color 0.2s, color 0.2s;
 }
 .chip:hover {
@@ -981,7 +1028,7 @@ p {
   padding: 14px 16px 14px 52px;
   border: 1px solid var(--border);
   border-radius: 12px;
-  background: rgba(10, 11, 15, 0.45);
+  background: var(--inset);
   font-size: 14.5px;
   counter-increment: lesson;
 }
@@ -1061,7 +1108,7 @@ p {
   padding: 16px 18px;
   border: 1px solid var(--border);
   border-radius: 12px;
-  background: rgba(10, 11, 15, 0.5);
+  background: var(--inset);
 }
 .spotlight-point h4 {
   font-size: 0.98rem;
@@ -1078,7 +1125,7 @@ p {
   padding: 22px 24px;
   border: 1px solid var(--border);
   border-radius: 14px;
-  background: rgba(10, 11, 15, 0.45);
+  background: var(--inset);
 }
 .contribution-metrics {
   display: grid;
@@ -1145,7 +1192,7 @@ p {
   padding: 16px 18px;
   border: 1px solid var(--border);
   border-radius: 12px;
-  background: rgba(10, 11, 15, 0.4);
+  background: var(--inset);
 }
 .principle h4 {
   font-size: 0.98rem;
@@ -1167,7 +1214,7 @@ p {
   padding: 28px;
   border: 1px solid var(--border);
   border-radius: 16px;
-  background: rgba(10, 11, 15, 0.45);
+  background: var(--inset);
 }
 .pillar-intro {
   display: flex;
@@ -1339,7 +1386,7 @@ p {
 }
 .more-item:hover {
   padding-inline: 12px;
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--subtle);
 }
 .more-item strong {
   font-weight: 600;
@@ -1608,9 +1655,5 @@ p {
   }
   .contact-card {
     padding: 44px 22px;
-  }
-  .role {
-    gap: 8px;
-    padding: 10px 16px;
   }
 }

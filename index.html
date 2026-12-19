@@ -6,13 +6,20 @@
     <title>Sumit Ranjan · AI/ML Engineer</title>
     <meta name="description" content="Sumit Ranjan is an AI/ML Engineer at AMD building agentic AI, anomaly detection and forecasting systems for network operations with Python, LLMs and React." />
     <meta name="theme-color" content="#0a0b0f" />
+    <script>
+      ;(function () {
+        var saved = localStorage.getItem('theme')
+        var light = saved ? saved === 'light' : window.matchMedia('(prefers-color-scheme: light)').matches
+        document.documentElement.dataset.theme = light ? 'light' : 'dark'
+      })()
+    </script>
     <meta property="og:title" content="Sumit Ranjan · AI/ML Engineer" />
     <meta property="og:description" content="AI/ML Engineer at AMD building agentic AI and machine learning systems for network operations." />
     <meta property="og:type" content="website" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet" />
   </head>
   <body>
     <div id="root"></div>

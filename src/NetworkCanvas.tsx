@@ -39,6 +39,10 @@ export default function NetworkCanvas() {
 
     const draw = () => {
       ctx.clearRect(0, 0, width, height)
+      const light = document.documentElement.dataset.theme === 'light'
+      const link = light ? '79, 91, 213' : '139, 156, 255'
+      const pulse = light ? '12, 155, 108' : '124, 245, 196'
+      const node = light ? 'rgba(79, 91, 213, 0.45)' : 'rgba(200, 208, 255, 0.55)'
 
       for (const n of nodes) {
         n.x += n.vx
@@ -53,7 +57,7 @@ export default function NetworkCanvas() {
           const d = Math.hypot(nodes[i].x - nodes[j].x, nodes[i].y - nodes[j].y)
           if (d < LINK_DISTANCE) {
             links.push([i, j])
-            ctx.strokeStyle = `rgba(139, 156, 255, ${0.16 * (1 - d / LINK_DISTANCE)})`
+            ctx.strokeStyle = `rgba(${link}, ${(light ? 0.22 : 0.16) * (1 - d / LINK_DISTANCE)})`
             ctx.lineWidth = 1
             ctx.beginPath()
             ctx.moveTo(nodes[i].x, nodes[i].y)
@@ -74,8 +78,8 @@ export default function NetworkCanvas() {
         if (!A || !B || p.t >= 1) return false
         const x = A.x + (B.x - A.x) * p.t
         const y = A.y + (B.y - A.y) * p.t
-        ctx.fillStyle = 'rgba(124, 245, 196, 0.9)'
-        ctx.shadowColor = 'rgba(124, 245, 196, 0.8)'
+        ctx.fillStyle = `rgba(${pulse}, 0.9)`
+        ctx.shadowColor = `rgba(${pulse}, 0.8)`
         ctx.shadowBlur = 10
         ctx.beginPath()
         ctx.arc(x, y, 2, 0, Math.PI * 2)
@@ -85,7 +89,7 @@ export default function NetworkCanvas() {
       })
 
       for (const n of nodes) {
-        ctx.fillStyle = 'rgba(200, 208, 255, 0.55)'
+        ctx.fillStyle = node
         ctx.beginPath()
         ctx.arc(n.x, n.y, 1.6, 0, Math.PI * 2)
         ctx.fill()

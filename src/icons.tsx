@@ -49,6 +49,19 @@ export const DownloadIcon = ({ size = 16 }: P) => (
   </svg>
 )
 
+export const SunIcon = ({ size = 16 }: P) => (
+  <svg {...base(size)}>
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+  </svg>
+)
+
+export const MoonIcon = ({ size = 16 }: P) => (
+  <svg {...base(size)}>
+    <path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11Z" />
+  </svg>
+)
+
 export const PinIcon = ({ size = 14 }: P) => (
   <svg {...base(size)}>
     <path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z" />

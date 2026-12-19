@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react'
+import { flushSync } from 'react-dom'
 import NetworkCanvas from './NetworkCanvas'
-import { ArrowIcon, DownloadIcon, GitHubIcon, LinkedInIcon, MailIcon, PinIcon, XIcon } from './icons'
+import { ArrowIcon, DownloadIcon, GitHubIcon, LinkedInIcon, MailIcon, MoonIcon, PinIcon, SunIcon, XIcon } from './icons'
 import {
   amd,
   certificates,
@@ -136,6 +137,47 @@ function Section({ id, eyebrow, title, children }: { id: string; eyebrow: string
   )
 }
 
+type Theme = 'dark' | 'light'
+
+function ThemeToggle() {
+  const [theme, setTheme] = useState<Theme>(() => (document.documentElement.dataset.theme as Theme) ?? 'dark')
+
+  const toggle = (e: MouseEvent<HTMLButtonElement>) => {
+    const next: Theme = theme === 'dark' ? 'light' : 'dark'
+    const apply = () => {
+      document.documentElement.dataset.theme = next
+      localStorage.setItem('theme', next)
+      setTheme(next)
+    }
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => { ready: Promise<void> } }
+    if (!doc.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      apply()
+      return
+    }
+    const x = e.clientX
+    const y = e.clientY
+    const r = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y))
+    doc.startViewTransition(() => flushSync(apply)).ready.then(() => {
+      document.documentElement.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
+        { duration: 650, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', pseudoElement: '::view-transition-new(root)' },
+      )
+    })
+  }
+
+  return (
+    <button
+      type="button"
+      className="theme-toggle"
+      onClick={toggle}
+      aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+      title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+    >
+      {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
+    </button>
+  )
+}
+
 function Nav({ active }: { active: string }) {
   const [scrolled, setScrolled] = useState(false)
   useEffect(() => {
@@ -171,6 +213,8 @@ function Nav({ active }: { active: string }) {
           <a href={profile.x} target="_blank" rel="noreferrer" aria-label="X">
             <XIcon size={16} />
           </a>
+          <span className="nav-sep" aria-hidden />
+          <ThemeToggle />
         </div>
       </div>
     </nav>
