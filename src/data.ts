@@ -352,7 +352,7 @@ export const moreProjects = [
 export const skills = [
   { group: 'Languages', items: ['Python', 'TypeScript', 'JavaScript', 'C++', 'Java', 'SQL'] },
   { group: 'Backend & web', items: ['FastAPI', 'Flask', 'Node.js', 'Express', 'React', 'Next.js', 'Socket.io', 'WebRTC'] },
-  { group: 'AI & ML', items: ['Agentic workflows', 'LLM tool calling', 'NL → CLI', 'Anomaly detection', 'Forecasting', 'Prompt design'] },
+  { group: 'AI & ML', items: ['LangGraph', 'LangChain', 'MCP', 'RAG', 'LLM agents', 'Tool calling', 'Prompt engineering', 'Anomaly detection', 'Forecasting'] },
   { group: 'Networking & security', items: ['Multi-vendor CLI', 'SSH automation', 'BGP · VRF · HSRP', 'SD-WAN & failover', 'Firewall policy & NAT', 'Config compliance'] },
   { group: 'Data & observability', items: ['MySQL', 'PostgreSQL', 'MongoDB', 'Redis', 'Dremio', 'Query tuning', 'Health scoring', 'Job monitoring'] },
   { group: 'DevOps & reliability', items: ['Kubernetes debugging', 'CI/CD pipelines', 'GitHub Actions', 'Docker', 'CronJobs', 'Incident response', 'AWS', 'Google Cloud', 'Linux'] },
